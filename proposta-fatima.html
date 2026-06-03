@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Gastronômica — Almoço Fátima</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --wine:       #7a403c;
+    --wine-light: #a5635e;
+    --wine-glow:  #c5847e;
+    --rose-dim:   #9b8e95;
+    --cream:      #f5ede8;
+    --cream-dim:  #d4c4bf;
+    --bg:         #1a0c0a;
+    --bg2:        #231210;
+    --bg3:        #2c1614;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--cream); font-family: "Montserrat", sans-serif; font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 24px 100px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(122,64,60,0.35) 0%, transparent 65%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(122,64,60,0.12) 0%, transparent 55%); }
+  .hero::after { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%237a403c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; pointer-events: none; }
+
+  .hero-logo-wrap { position: relative; z-index: 2; margin-bottom: 44px; opacity: 0; animation: fadeUp 1s ease forwards 0.2s; }
+  .hero-logo { max-width: 340px; width: 75%; border-radius: 4px; }
+  .hero-ornament { position: relative; z-index: 2; font-family: "Cormorant Garamond", serif; font-size: 11px; letter-spacing: 6px; color: var(--wine-glow); text-transform: uppercase; margin-bottom: 20px; opacity: 0; animation: fadeUp 1s ease forwards 0.5s; }
+  .hero-title { position: relative; z-index: 2; font-family: "Cormorant Garamond", serif; font-size: clamp(38px,7vw,76px); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 10px; opacity: 0; animation: fadeUp 1s ease forwards 0.7s; }
+  .hero-title em { font-style: italic; color: var(--wine-glow); }
+  .hero-subtitle { position: relative; z-index: 2; font-family: "Cormorant Garamond", serif; font-size: clamp(16px,3vw,24px); font-style: italic; color: var(--cream-dim); margin-bottom: 32px; opacity: 0; animation: fadeUp 1s ease forwards 0.9s; }
+  .hero-divider { position: relative; z-index: 2; width: 140px; height: 1px; background: linear-gradient(90deg, transparent, var(--wine-glow), transparent); margin: 0 auto 36px; opacity: 0; animation: fadeUp 1s ease forwards 1.1s; }
+  .hero-info { position: relative; z-index: 2; display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s ease forwards 1.3s; }
+  .hero-info-item { text-align: center; }
+  .hero-info-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose-dim); margin-bottom: 6px; }
+  .hero-info-value { font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--cream); }
+  .hero-value-prop { position: relative; z-index: 2; margin-top: 36px; font-size: 12px; color: var(--cream-dim); letter-spacing: 1px; opacity: 0; animation: fadeUp 1s ease forwards 1.5s; max-width: 480px; line-height: 1.8; }
+  .hero-value-prop strong { color: var(--wine-glow); }
+  .hero-scarcity { position: relative; z-index: 2; margin-top: 16px; margin-bottom: 0; font-size: 11px; color: var(--wine-glow); letter-spacing: 2px; text-transform: uppercase; opacity: 0; animation: fadeUp 1s ease forwards 1.7s; }
+  .scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 1s ease forwards 1.9s; z-index: 2; }
+  .scroll-hint span { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--wine-glow); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--wine-glow), transparent); animation: scrollPulse 2s ease infinite; }
+
+  .section { max-width: 920px; margin: 0 auto; padding: 80px 24px; opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .section.visible { opacity: 1; transform: translateY(0); }
+  .section-label { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--wine-glow); margin-bottom: 14px; }
+  .section-title { font-family: "Cormorant Garamond", serif; font-size: clamp(28px,5vw,44px); font-weight: 300; color: var(--cream); margin-bottom: 8px; line-height: 1.2; }
+  .section-title em { font-style: italic; color: var(--wine-glow); }
+  .section-desc { font-size: 13px; line-height: 1.9; color: var(--cream-dim); margin-bottom: 36px; max-width: 580px; }
+  .section-sep { width: 56px; height: 1px; background: var(--wine); margin-bottom: 36px; opacity: 0.6; }
+
+  .risoto-group-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose-dim); margin-bottom: 12px; margin-top: 8px; }
+  .risoto-group-label.premium { color: var(--wine-glow); margin-top: 28px; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; margin-bottom: 14px; }
+  .cards-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 14px; margin-bottom: 14px; }
+
+  .card { border: 1px solid rgba(122,64,60,0.22); background: var(--bg2); padding: 24px; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(122,64,60,0.09), transparent); opacity: 0; transition: opacity 0.3s; }
+  .card:hover { border-color: rgba(165,99,94,0.55); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(74,31,28,0.4); }
+  .card:hover::before { opacity: 1; }
+  .card.selected { border-color: var(--wine-light); background: rgba(122,64,60,0.14); }
+  .card.selected::before { opacity: 1; }
+  .card.premium-card { border-color: rgba(197,132,126,0.25); }
+  .card.bundle-card { border-color: var(--wine-glow); background: rgba(122,64,60,0.1); grid-column: 1/-1; }
+  .card.bundle-card:hover { border-color: var(--wine-light); }
+  .card.bundle-card.selected { border-color: var(--wine-light); background: rgba(122,64,60,0.2); }
+  .card.cortesia { border-color: rgba(197,132,126,0.2); background: rgba(122,64,60,0.05); cursor: default; }
+  .card.cortesia:hover { transform: none; box-shadow: none; border-color: rgba(197,132,126,0.2); }
+
+  .card-check { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border: 1px solid rgba(165,99,94,0.35); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  .card.selected .card-check { background: var(--wine); border-color: var(--wine); }
+  .card.selected .card-check::after { content: "✓"; font-size: 11px; color: var(--cream); font-weight: 600; }
+  .card.cortesia .card-check { display: none; }
+
+  .card-badge { display: inline-block; background: var(--wine); color: var(--cream); font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; margin-bottom: 12px; }
+  .card-badge.gold { background: rgba(197,132,126,0.2); color: var(--wine-glow); border: 1px solid rgba(197,132,126,0.4); }
+  .card-name { font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--cream); margin-bottom: 6px; padding-right: 28px; line-height: 1.2; }
+  .card-desc { font-size: 11px; color: var(--cream-dim); line-height: 1.7; margin-bottom: 14px; }
+  .card-price { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine-glow); }
+  .card-price.included { color: var(--rose-dim); }
+  .card-price-old { font-size: 10px; color: var(--rose-dim); text-decoration: line-through; margin-right: 6px; }
+  .card-sublabel { font-size: 10px; color: var(--rose-dim); margin-top: 4px; font-style: italic; }
+
+  .multi-select-note { font-size: 11px; color: var(--rose-dim); margin-bottom: 16px; font-style: italic; }
+
+  .optional-toggle { border: 1px solid rgba(122,64,60,0.22); background: var(--bg2); padding: 22px 24px; margin-bottom: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: space-between; }
+  .optional-toggle:hover { border-color: rgba(165,99,94,0.5); }
+  .optional-toggle.active { border-color: var(--wine-light); background: rgba(122,64,60,0.14); }
+  .toggle-left { flex: 1; }
+  .toggle-name { font-family: "Cormorant Garamond", serif; font-size: 21px; color: var(--cream); margin-bottom: 4px; }
+  .toggle-desc { font-size: 11px; color: var(--cream-dim); line-height: 1.6; }
+  .toggle-right { text-align: right; margin-left: 16px; }
+  .toggle-price { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine-glow); margin-bottom: 10px; }
+  .toggle-btn { width: 48px; height: 26px; border-radius: 13px; background: rgba(255,255,255,0.1); position: relative; transition: background 0.3s; margin-left: auto; }
+  .optional-toggle.active .toggle-btn { background: var(--wine); }
+  .toggle-btn::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: transform 0.3s; }
+  .optional-toggle.active .toggle-btn::after { transform: translateX(22px); }
+
+  .aviso-box { border: 1px solid rgba(122,64,60,0.3); background: rgba(122,64,60,0.07); padding: 18px 22px; margin-top: 4px; }
+  .aviso-box p { font-size: 12px; color: var(--cream-dim); line-height: 1.8; }
+  .aviso-box strong { color: var(--wine-glow); }
+
+  .payment-section { max-width: 920px; margin: 0 auto; padding: 0 24px 60px; opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .payment-section.visible { opacity: 1; transform: translateY(0); }
+  .payment-box { border: 1px solid rgba(122,64,60,0.3); background: var(--bg2); padding: 40px; }
+  .payment-label { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--wine-glow); margin-bottom: 14px; }
+  .payment-title { font-family: "Cormorant Garamond", serif; font-size: clamp(28px,4vw,40px); font-weight: 300; color: var(--cream); margin-bottom: 32px; line-height: 1.2; }
+  .payment-title em { font-style: italic; color: var(--wine-glow); }
+  .payment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 16px; margin-bottom: 28px; }
+  .payment-card { border: 1px solid rgba(122,64,60,0.18); padding: 24px; background: var(--bg3); }
+  .payment-card-icon { font-size: 22px; margin-bottom: 12px; }
+  .payment-card-title { font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--cream); margin-bottom: 10px; }
+  .payment-card-desc { font-size: 12px; color: var(--cream-dim); line-height: 1.8; }
+  .payment-card-highlight { color: var(--wine-glow); font-weight: 500; }
+  .payment-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(122,64,60,0.4), transparent); margin: 28px 0; }
+  .payment-alert { background: rgba(122,64,60,0.1); border-left: 3px solid var(--wine); padding: 22px 26px; }
+  .payment-alert-title { font-family: "Cormorant Garamond", serif; font-size: 19px; color: var(--wine-glow); margin-bottom: 10px; }
+  .payment-alert-text { font-size: 12px; color: var(--cream-dim); line-height: 1.9; }
+  .payment-alert-text strong { color: var(--cream); }
+
+  .price-bar { position: sticky; bottom: 0; background: rgba(18,6,5,0.97); backdrop-filter: blur(20px); border-top: 1px solid rgba(122,64,60,0.3); padding: 18px 24px; z-index: 100; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .price-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose-dim); margin-bottom: 4px; }
+  .price-total { font-family: "Cormorant Garamond", serif; font-size: 32px; color: var(--wine-glow); line-height: 1; }
+  .price-per { font-size: 11px; color: var(--cream-dim); margin-top: 4px; }
+  .price-breakdown { flex: 1; max-width: 500px; font-size: 11px; color: var(--cream-dim); line-height: 1.8; }
+
+  .confirm-section { max-width: 920px; margin: 0 auto; padding: 0 24px 140px; }
+  .divider-line { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(122,64,60,0.35), transparent); margin-bottom: 48px; }
+  .summary-box { border: 1px solid rgba(122,64,60,0.25); background: var(--bg2); padding: 40px; margin-bottom: 28px; }
+  .summary-title { font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--cream); margin-bottom: 24px; }
+  .summary-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+  .summary-row-label { color: var(--cream-dim); flex-shrink: 0; margin-right: 16px; }
+  .summary-row-value { color: var(--cream); font-family: "Cormorant Garamond", serif; font-size: 18px; text-align: right; }
+  .summary-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0 0; margin-top: 8px; border-top: 1px solid rgba(122,64,60,0.35); }
+  .summary-total-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--wine-glow); }
+  .summary-total-value { font-family: "Cormorant Garamond", serif; font-size: 36px; color: var(--wine-glow); }
+  .summary-finance { margin-top: 16px; padding: 18px 22px; background: rgba(122,64,60,0.09); border-left: 3px solid var(--wine); font-size: 12px; color: var(--cream-dim); line-height: 1.9; }
+  .summary-finance strong { color: var(--wine-glow); }
+  .confirm-instruction { font-size: 12px; color: var(--cream-dim); line-height: 1.8; margin-bottom: 16px; padding: 16px 20px; border: 1px solid rgba(122,64,60,0.2); background: rgba(122,64,60,0.05); }
+  .confirm-instruction strong { color: var(--wine-glow); }
+  .confirm-btn { width: 100%; padding: 20px; background: var(--wine); border: none; color: var(--cream); font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+  .confirm-btn:hover { background: var(--wine-light); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(122,64,60,0.5); }
+  .error-msg { color: #e07070; font-size: 12px; margin-bottom: 16px; display: none; }
+  .note { font-size: 11px; color: var(--rose-dim); margin-top: 12px; font-style: italic; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @media (max-width: 600px) { .cards-grid, .cards-grid-2 { grid-template-columns: 1fr; } .price-bar { flex-direction: column; align-items: flex-start; } .summary-box, .payment-box { padding: 22px; } .hero-info { gap: 24px; } .payment-grid { grid-template-columns: 1fr; } .card.bundle-card { grid-column: auto; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo-wrap">
+    <img class="hero-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAkACQAAD/4QECRXhpZgAATU0AKgAAAAgABwEOAAIAAAALAAAAYgESAAMAAAABAAEAAAEaAAUAAAABAAAAbgEbAAUAAAABAAAAdgEoAAMAAAABAAIAAAEyAAIAAAAUAAAAfodpAAQAAAABAAAAkgAAAABTY3JlZW5zaG90AAAAAACQAAAAAQAAAJAAAAABMjAyNjowNjowMiAxODo1MTo1NAAABZADAAIAAAAUAAAA1JKGAAcAAAASAAAA6KABAAMAAAAB//8AAKACAAQAAAABAAACLqADAAQAAAABAAABnQAAAAAyMDI2OjA2OjAyIDE4OjUxOjU0AEFTQ0lJAAAAU2NyZWVuc2hvdP/tAG5QaG90b3Nob3AgMy4wADhCSU0EBAAAAAAANhwBWgADGyVHHAIAAAIAAhwCeAAKU2NyZWVuc2hvdBwCPAAGMTg1MTU0HAI3AAgyMDI2MDYwMjhCSU0EJQAAAAAAEPuzbF2WCF3jNF05lJJAzJD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApkZXNjAAAA/AAAADBjcHJ0AAABLAAAAFB3dHB0AAABfAAAABRyWFlaAAABkAAAABRnWFlaAAABpAAAABRiWFlaAAABuAAAABRyVFJDAAABzAAAACBjaGFkAAAB7AAAACxiVFJDAAABzAAAACBnVFJDAAABzAAAACBtbHVjAAAAAAAAAAEAAAAMZW5VUwAAABQAAAAcAEQAaQBzAHAAbABhAHkAIABQADNtbHVjAAAAAAAAAAEAAAAMZW5VUwAAADQAAAAcAEMAbwBwAHkAcgBpAGcAaAB0ACAAQQBwAHAAbABlACAASQBuAGMALgAsACAAMgAwADIAMlhZWiAAAAAAAAD21QABAAAAANMsWFlaIAAAAAAAAIPfAAA9v////7tYWVogAAAAAAAASr8AALE3AAAKuVhZWiAAAAAAAAAoOAAAEQsAAMi5cGFyYQAAAAAAAwAAAAJmZgAA8qcAAA1ZAAAT0AAACltzZjMyAAAAAAABDEIAAAXe///zJgAAB5MAAP2Q///7ov///aMAAAPcAADAbv/AABEIAZ0CLgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAICAgICAgMCAgMFAwMDBQYFBQUFBggGBgYGBggKCAgICAgICgoKCgoKCgoMDAwMDAwODg4ODg8PDw8PDw8PDw//2wBDAQIDAwQEBAcEBAcQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/3QAEACP/2gAMAwEAAhEDEQA/AP38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooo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kOv4MK9GopplKTTuj5Oi/ZF+H1npkug6drPiKy0aZ2drGDVpY7cb+o2KBn6sWPaux8Afs2/CT4bXian4c0FG1GH7l3cyPcTAnupkLBD/ALoGa+gKKdyueV73KixvlgV4PTn+nb9a4jx78PtF+I2izeHPErXD6bcACWCCdofMA5wShBIPcHivQqKVyEz548G/s0/DH4fa1/wkPg21utLvyuxpI7qQh1yDhlYsCCQDg17+RJtAAyfcgfnj+lWKKGxtt6s8c+IfwP8Ahz8TZ4b/AMUaVv1C24hvIJHt7mMe0kbK35muHuP2YfCF/brpuua74j1rTFABsb3WJ5rRgvRTGTkj8a+m6MChMpTkupynhfwnoHg3TIdB8L6fDpmm26kRwwIEUEnrjuT3J54rqNuOlPoobM231MHxBo0ev6VNpNxPPbxXA2u1vJ5UhUjBAYcjPtXz3ov7Jnwd8N6vZ65oWm3Njf6e6yQzxXkwdWXjg7+SQCDkYO6vqKihMuMnG9ijawSQRrG8jSFRjc2MnHQnHU461ZcErgZH0x9O9S0UmyDwTx/+z38PfidqSat43t7rUbiFPLi/0uWOOIMfm2xoyr1AJ47V1fw9+F/hv4X6bJo3g9J7fT3dpBbSztJHGzncxTdkrkkng45r1Cig1c21yvY8t8c/CTwD8So44vGuhW+pmEbUkbckirnOA6MrDnnqQap/D/4M+D/hiHi8FC7sLSVzK1qbqWSDeepEbswUnvivXqKdyOaVrXKkiPgEDJHbOB+favP/ABx8KvAnxItUtPGuiQaosQIjd8pLHn+5KhDqPoea9Lop3Em1sfMFn+zB4U0q1XTdD1/xLpmnLu22ttrM0UKB/vBFBO0HvtIz3rqvAv7PHwo+Hl6ur+HdBT+0wd32y6dri43f3g0hYKT3KgZ717rRRctzkVIUIPK4AHXvk9fpVuiik2ZhRRRSAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==" alt="Nobre Bistrô">
+  </div>
+  <div class="hero-ornament">Proposta Exclusiva · Evento Privado</div>
+  <h1 class="hero-title">Proposta <em>Gastronômica</em></h1>
+  <p class="hero-subtitle">Almoço Fátima · 30 de Junho</p>
+  <div class="hero-divider"></div>
+  <div class="hero-info">
+    <div class="hero-info-item"><div class="hero-info-label">Data</div><div class="hero-info-value">30 de Junho</div></div>
+    <div class="hero-info-item"><div class="hero-info-label">Horário</div><div class="hero-info-value">13h00</div></div>
+    <div class="hero-info-item"><div class="hero-info-label">Convidados</div><div class="hero-info-value">13 – 14 pessoas</div></div>
+    <div class="hero-info-item"><div class="hero-info-label">A partir de</div><div class="hero-info-value">R$ 85 / pessoa</div></div>
+  </div>
+  <div class="hero-value-prop"><strong>Chef dedicado exclusivamente ao seu evento</strong> — da mise en place ao serviço, cada detalhe pensado para que você e seus convidados vivam uma experiência gastronômica inesquecível.</div>
+  <div class="hero-scarcity">⚡ Disponibilidade sujeita a confirmação de agenda</div>
+  <div class="scroll-hint"><span>Monte seu menu</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- 01 ENTRADA -->
+<div class="section" id="s-entrada">
+  <div class="section-label">01 — Entrada</div>
+  <h2 class="section-title">Escolha sua <em>entrada</em></h2>
+  <p class="section-desc">Duas opções incluídas no pacote base. Entradas premium têm valor adicional por pessoa.</p>
+  <div class="section-sep"></div>
+  <div class="cards-grid" id="grid-entrada"></div>
+  <p class="note">* Selecione uma opção de entrada.</p>
+</div>
+
+<!-- 02 RISOTO -->
+<div class="section" id="s-risoto">
+  <div class="section-label">02 — Prato Principal</div>
+  <h2 class="section-title">Escolha seu <em>risoto</em></h2>
+  <p class="section-desc">Preparado ao momento com ingredientes selecionados. Risotos premium têm valor adicional por pessoa.</p>
+  <div class="section-sep"></div>
+  <div class="risoto-group-label">— Clássicos · inclusos no pacote</div>
+  <div class="cards-grid" id="grid-risoto-classico"></div>
+  <div class="risoto-group-label premium">— Premium · valor adicional por pessoa</div>
+  <div class="cards-grid" id="grid-risoto-premium"></div>
+  <p class="note">* Selecione uma opção de risoto.</p>
+</div>
+
+<!-- 03 PROTEÍNA -->
+<div class="section" id="s-proteina">
+  <div class="section-label">03 — Adicional</div>
+  <h2 class="section-title">Proteína <em>extra</em></h2>
+  <p class="section-desc">Eleve seu almoço com uma proteína nobre servida ao lado do risoto. Valor fixo para todo o grupo.</p>
+  <div class="section-sep"></div>
+  <div class="cards-grid" id="grid-proteina"></div>
+</div>
+
+<!-- 04 SOBREMESA -->
+<div class="section" id="s-sobremesa">
+  <div class="section-label">04 — Sobremesa</div>
+  <h2 class="section-title">Escolha sua <em>sobremesa</em></h2>
+  <p class="section-desc">Duas opções incluídas no pacote. A torta de chocolate belga tem valor adicional.</p>
+  <div class="section-sep"></div>
+  <div class="cards-grid" id="grid-sobremesa"></div>
+  <p class="note">* Selecione uma opção de sobremesa.</p>
+</div>
+
+<!-- 05 BEBIDAS -->
+<div class="section" id="s-bebidas">
+  <div class="section-label">05 — Bebidas</div>
+  <h2 class="section-title">Hidratação e <em>harmonização</em></h2>
+  <p class="section-desc">Todas as quantidades são calculadas para o grupo completo. Selecione quantas opções quiser.</p>
+  <div class="section-sep"></div>
+  <p class="multi-select-note">* Pode selecionar mais de uma opção.</p>
+  <div class="risoto-group-label" style="margin-top:0">— Bebidas para o grupo</div>
+  <div class="cards-grid-2" id="grid-bebidas"></div>
+  <div class="risoto-group-label premium">— Harmonização · vinhos e espumante</div>
+  <div class="cards-grid-2" id="grid-vinhos"></div>
+</div>
+
+<!-- 06 SERVIÇO DE MESA -->
+<div class="section" id="s-servico">
+  <div class="section-label">06 — Serviço de Mesa</div>
+  <h2 class="section-title">Experiência <em>completa</em></h2>
+  <p class="section-desc">Transforme seu almoço em um evento memorável com serviço profissional dedicado.</p>
+  <div class="section-sep"></div>
+  <div class="cards-grid" id="grid-servico"></div>
+</div>
+
+<!-- 07 LOUÇAS -->
+<div class="section" id="s-loucas">
+  <div class="section-label">07 — Opcional</div>
+  <h2 class="section-title">Serviço de <em>louças</em></h2>
+  <p class="section-desc">Posso levar louças e talheres para o evento. São peças simples e funcionais — pratos rasos brancos e talheres básicos, suficientes para acomodar todos os convidados com conforto. Não são peças sofisticadas nem decorativas.</p>
+  <div class="section-sep"></div>
+  <div id="toggle-loucas"></div>
+  <div class="aviso-box" style="margin-top:16px;">
+    <p>⚠️ <strong>Atenção:</strong> O serviço inclui <strong>pratos rasos brancos simples</strong> e <strong>talheres básicos</strong> (garfo, faca e colher). Não inclui taças, copos, travessas, rechauds ou qualquer item de decoração de mesa.</p>
+  </div>
+</div>
+
+<!-- 08 PAGAMENTO -->
+<div class="payment-section" id="s-pagamento">
+  <div class="payment-box">
+    <div class="payment-label">08 — Condições Financeiras</div>
+    <h2 class="payment-title">Como funciona o <em>pagamento</em></h2>
+    <div class="payment-grid">
+      <div class="payment-card"><div class="payment-card-icon">💵</div><div class="payment-card-title">À Vista</div><div class="payment-card-desc">Pagando o total de uma vez, você recebe <span class="payment-card-highlight">5% de desconto</span>.<br><br>Aceitamos Pix e transferência bancária.</div></div>
+      <div class="payment-card"><div class="payment-card-icon">💳</div><div class="payment-card-title">Parcelado</div><div class="payment-card-desc">Parcelamos em até <span class="payment-card-highlight">3 vezes</span> no cartão de crédito, sem acréscimos cobrados por nós.</div></div>
+      <div class="payment-card"><div class="payment-card-icon">📅</div><div class="payment-card-title">Reserva da Data</div><div class="payment-card-desc"><span class="payment-card-highlight">50% no ato</span> para garantir a data.<br><br>Os outros <span class="payment-card-highlight">50% até 1 dia antes</span> do evento.</div></div>
+    </div>
+    <div class="payment-divider"></div>
+    <div class="payment-alert">
+      <div class="payment-alert-title">⚠️ Leia com atenção antes de confirmar</div>
+      <div class="payment-alert-text">
+        A data <strong>só fica reservada após o pagamento dos primeiros 50%</strong>. Sem o sinal, a data não é bloqueada.<br>
+        O saldo deve ser quitado <strong>até 1 dia antes do evento</strong>, sem exceções.<br>
+        O não pagamento no prazo pode resultar no <strong>cancelamento do evento sem devolução do sinal</strong>.<br>
+        O desconto de 5% aplica-se <strong>apenas ao pagamento integral à vista no momento da contratação</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMAÇÃO -->
+<div class="confirm-section">
+  <div class="divider-line"></div>
+  <div class="summary-box" id="summary-box"></div>
+  <div class="confirm-instruction">
+    📲 <strong>Como confirmar:</strong> Ao clicar no botão abaixo, você será direcionada ao WhatsApp. <strong>Envie a mensagem que aparecer automaticamente</strong> para o Breno finalizar seu pedido e entrar em contato com você.
+  </div>
+  <p class="error-msg" id="error-msg">⚠️ Selecione entrada, risoto e sobremesa antes de confirmar.</p>
+  <button class="confirm-btn" onclick="confirmar()">Confirmar escolhas e enviar pelo WhatsApp</button>
+</div>
+
+<!-- PRICE BAR -->
+<div class="price-bar">
+  <div>
+    <div class="price-label">Total estimado · grupo completo</div>
+    <div class="price-total" id="price-total">R$ 1.190</div>
+    <div class="price-per" id="price-per">a partir de R$ 85 por pessoa</div>
+  </div>
+  <div class="price-breakdown" id="price-breakdown"></div>
+</div>
+
+<script>
+const PESSOAS = 14, BASE = 85;
+
+const entradas = [
+  {id:'sopa',    name:'Sopa de Cebola Francesa',           desc:'Gratinada com queijo gruyère, croûtons artesanais e caldo rústico',                        extra:0},
+  {id:'salada',  name:'Salada Bistrô',                     desc:'Mix de folhas nobres, tomate confit, parmesão laminado e vinagrete de mel e mostarda',     extra:0},
+  {id:'polenta', name:'Polenta com Tapenade de Azeitonas', desc:'Polenta cremosa com tapenade artesanal de azeitonas e azeite extravirgem',                 extra:15},
+  {id:'tartare', name:'Tartare de Salmão',                 desc:'Salmão fresco com abacate, alcaparras e torradas de brioche',                              extra:29},
+];
+const risotosClassico = [
+  {id:'pera',    name:'Pêra com Gorgonzola',    desc:'Equilíbrio perfeito entre o adocicado da pêra e a intensidade do gorgonzola', extra:0},
+  {id:'abobora', name:'Abóbora com Carne Seca', desc:'Cremosidade da abóbora com o sabor marcante da carne seca desfiada',          extra:0},
+  {id:'funghi',  name:'Funghi Secchi',           desc:'Funghi hidratado com vinho branco, alho e parmesão envelhecido',             extra:0},
+  {id:'limao',   name:'Limão Siciliano',         desc:'Frescor cítrico com raspas de limão siciliano e ervas finas',               extra:0},
+];
+const risotosPremium = [
+  {id:'fraldinha', name:'Fraldinha com Rúcula',  desc:'Fraldinha fatiada ao ponto com rúcula fresca e toque de limão',           extra:18},
+  {id:'milanesa',  name:'Milanesa ao Açafrão',   desc:'Risoto dourado com açafrão, leveza e sofisticação em cada grão',          extra:12},
+  {id:'brie',      name:'Brie com Parma',         desc:'Cremosidade do brie com lâminas de presunto parma e mel trufado',         extra:12},
+  {id:'aspargos',  name:'Aspargos',               desc:'Aspargos frescos salteados com manteiga e parmesão',                      extra:12},
+  {id:'camarao',   name:'Camarão ao Champanhe',   desc:'Camarões salteados com champanhe, manteiga e ervas finas',               extra:25},
+];
+const todosRisotos = [...risotosClassico, ...risotosPremium];
+
+const proteinas = [
+  {id:'nenhuma', name:'Sem proteína adicional',  desc:'Apenas o risoto como prato principal',                                     extra:0,   sublabel:''},
+  {id:'mignon',  name:'Filé Mignon',             desc:'Ao ponto perfeito com redução de vinho tinto. Servido fatiado ao lado do risoto.',   extra:490, sublabel:'R$ 35 por pessoa'},
+  {id:'salmao',  name:'Salmão Grelhado',         desc:'Com crosta crocante de ervas e limão siciliano. Porção individual para cada convidado.',  extra:420, sublabel:'R$ 30 por pessoa'},
+  {id:'lombo',   name:'Lombo',                   desc:'Suculento, temperado e fatiado com precisão. Acompanha molho da casa.',    extra:280, sublabel:'R$ 20 por pessoa'},
+];
+const sobremesas = [
+  {id:'pavlova',    name:'Pavlova de Frutas Vermelhas', desc:'Merengue crocante com chantilly e frutas vermelhas frescas',                  extra:0},
+  {id:'pannacotta', name:'Panna Cotta',                 desc:'Cremosa e delicada, com calda de frutas vermelhas ou caramelo',               extra:0},
+  {id:'chocolate',  name:'Torta de Chocolate Belga',    desc:'Ganache de chocolate belga 70%, base crocante e finalização com flor de sal', extra:20},
+];
+
+// Bebidas — multi-seleção
+const bebidas = [
+  {id:'agua_gas',   name:'Água com Gás',        desc:'Para o grupo completo',                                    preco:40,  fixo:true},
+  {id:'agua_sem',   name:'Água sem Gás',         desc:'Para o grupo completo',                                    preco:40,  fixo:true},
+  {id:'suco',       name:'Suco Natural',          desc:'Combo 2 sabores à escolha: frutas vermelhas, maracujá, manga, abacaxi ou hibisco com erva-cidreira. Para o grupo completo.', preco:129, fixo:true},
+  {id:'refri',      name:'Refrigerante',          desc:'Linha Coca-Cola. Para o grupo completo',                  preco:120, fixo:true},
+];
+const vinhos = [
+  {id:'vinho',      name:'Vinho Tinto ou Branco', desc:'Seleção harmonizada com o menu. Quantidade calculada para o grupo.',    preco:220, fixo:true},
+  {id:'espumante',  name:'Espumante',              desc:'Para brindar e harmonizar. Quantidade calculada para o grupo.',         preco:280, fixo:true},
+];
+
+// Serviços — multi-seleção
+const servicos = [
+  {id:'cortesia',  name:'Cortesia do Chef',         desc:'Couvert artesanal com pãezinhos quentinhos e manteiga temperada — servido antes da entrada como boas-vindas aos seus convidados.', preco:0,    fixo:true, cortesia:true},
+  {id:'cafe',      name:'Café & Petit Four',         desc:'Encerramento elegante com café coado na hora e docinhos finos. O toque final perfeito para o seu almoço.', preco:180, fixo:true},
+  {id:'garcom1',   name:'Serviço de Mesa — 1 Profissional', desc:'Um garçom dedicado exclusivamente ao seu evento por 5 horas. Serviço de mesa profissional para todos os convidados.', preco:250, fixo:true},
+  {id:'garcom2',   name:'Serviço de Mesa — 2 Profissionais', desc:'Dois profissionais dedicados ao seu evento por 5 horas. Ideal para um serviço mais ágil e atencioso.', preco:500, fixo:true},
+  {id:'montagem',  name:'Montagem e Desmontagem',    desc:'Organização completa antes e depois do evento — você só precisa receber seus convidados.', preco:450, fixo:true},
+  {id:'bundle',    name:'Experiência Completa',      desc:'1 garçom + montagem e desmontagem + café & petit four. Tudo incluído em um único pacote. O jeito mais elegante de receber.', preco:800, fixo:true, bundle:true, economia:80},
+];
+
+let state = {
+  entrada: null, risoto: null, proteina: 'nenhuma', sobremesa: null, loucas: false,
+  bebidas: new Set(), servicos: new Set()
+};
+
+function fmt(n){ return 'R$ '+n.toLocaleString('pt-BR'); }
+
+function calcTotal(){
+  let total = BASE * PESSOAS;
+  if(state.entrada){  const e=entradas.find(x=>x.id===state.entrada);    if(e) total+=e.extra*PESSOAS;}
+  if(state.risoto){   const r=todosRisotos.find(x=>x.id===state.risoto); if(r) total+=r.extra*PESSOAS;}
+  if(state.proteina){ const p=proteinas.find(x=>x.id===state.proteina);  if(p) total+=p.extra;}
+  if(state.sobremesa){const s=sobremesas.find(x=>x.id===state.sobremesa);if(s) total+=s.extra*PESSOAS;}
+  if(state.loucas) total+=15*PESSOAS;
+  state.bebidas.forEach(id=>{ const b=[...bebidas,...vinhos].find(x=>x.id===id); if(b) total+=b.preco; });
+  state.servicos.forEach(id=>{ const s=servicos.find(x=>x.id===id); if(s) total+=s.preco; });
+  return {total, perPessoa: Math.round(total/PESSOAS)};
+}
+
+function updatePriceBar(){
+  const {total, perPessoa} = calcTotal();
+  document.getElementById('price-total').textContent = fmt(total);
+  document.getElementById('price-per').textContent = fmt(perPessoa)+' por pessoa (estimado)';
+  let b = ['Pacote: '+fmt(BASE*PESSOAS)];
+  if(state.entrada){  const e=entradas.find(x=>x.id===state.entrada);    if(e&&e.extra>0) b.push('Entrada: +'+fmt(e.extra*PESSOAS));}
+  if(state.risoto){   const r=todosRisotos.find(x=>x.id===state.risoto); if(r&&r.extra>0) b.push('Risoto: +'+fmt(r.extra*PESSOAS));}
+  if(state.proteina){ const p=proteinas.find(x=>x.id===state.proteina);  if(p&&p.extra>0) b.push('Proteína: +'+fmt(p.extra));}
+  if(state.sobremesa){const s=sobremesas.find(x=>x.id===state.sobremesa);if(s&&s.extra>0) b.push('Sobremesa: +'+fmt(s.extra*PESSOAS));}
+  state.bebidas.forEach(id=>{ const bv=[...bebidas,...vinhos].find(x=>x.id===id); if(bv) b.push(bv.name+': +'+fmt(bv.preco));});
+  state.servicos.forEach(id=>{ const sv=servicos.find(x=>x.id===id); if(sv&&sv.preco>0) b.push(sv.name.split('—')[0].trim()+': +'+fmt(sv.preco));});
+  if(state.loucas) b.push('Louças: +'+fmt(15*PESSOAS));
+  document.getElementById('price-breakdown').textContent = b.join(' · ');
+  updateSummary();
+}
+
+function updateSummary(){
+  const {total} = calcTotal();
+  const e = state.entrada   ? entradas.find(x=>x.id===state.entrada)      : null;
+  const r = state.risoto    ? todosRisotos.find(x=>x.id===state.risoto)   : null;
+  const p = state.proteina  ? proteinas.find(x=>x.id===state.proteina)    : null;
+  const s = state.sobremesa ? sobremesas.find(x=>x.id===state.sobremesa)  : null;
+  const av = Math.round(total*0.95), sinal = Math.round(total/2);
+
+  const bebidasSel = [...state.bebidas].map(id=>[...bebidas,...vinhos].find(x=>x.id===id)).filter(Boolean);
+  const servicosSel = [...state.servicos].map(id=>servicos.find(x=>x.id===id)).filter(Boolean);
+
+  document.getElementById('summary-box').innerHTML=`
+    <div class="summary-title">Resumo do seu evento</div>
+    <div class="summary-row"><span class="summary-row-label">Entrada</span><span class="summary-row-value">${e?e.name:'— não selecionado'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Risoto</span><span class="summary-row-value">${r?r.name:'— não selecionado'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Proteína adicional</span><span class="summary-row-value">${p&&p.id!=='nenhuma'?p.name:'Não incluída'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Sobremesa</span><span class="summary-row-value">${s?s.name:'— não selecionado'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Bebidas</span><span class="summary-row-value">${bebidasSel.length>0?bebidasSel.map(b=>b.name).join(', '):'Nenhuma'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Serviços</span><span class="summary-row-value">${servicosSel.length>0?servicosSel.map(s=>s.name.split('—')[0].trim()).join(', '):'Nenhum'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Louças simples</span><span class="summary-row-value">${state.loucas?'Sim, incluir':'Não incluir'}</span></div>
+    <div class="summary-row"><span class="summary-row-label">Convidados</span><span class="summary-row-value">14 pessoas</span></div>
+    <div class="summary-total-row"><span class="summary-total-label">Total estimado</span><span class="summary-total-value">${fmt(total)}</span></div>
+    <div class="summary-finance">
+      <strong>À vista (5% desc.):</strong> ${fmt(av)}<br>
+      <strong>Sinal para reservar (50%):</strong> ${fmt(sinal)}<br>
+      <strong>Saldo até 1 dia antes:</strong> ${fmt(total-sinal)}
+    </div>`;
+}
+
+function renderRisotos(){
+  ['grid-risoto-classico','grid-risoto-premium'].forEach(cid=>{
+    const items = cid.includes('classico') ? risotosClassico : risotosPremium;
+    const c = document.getElementById(cid); c.innerHTML='';
+    items.forEach(item=>{
+      const d = document.createElement('div');
+      d.className='card'+(state.risoto===item.id?' selected':'')+(item.extra>0?' premium-card':'');
+      d.innerHTML=`<div class="card-check"></div><div class="card-name">${item.name}</div><div class="card-desc">${item.desc}</div><div class="card-price ${item.extra===0?'included':''}">${item.extra===0?'Incluso no pacote':'+'+fmt(item.extra)+' por pessoa'}</div>`;
+      d.onclick=()=>{ state.risoto=item.id; renderRisotos(); updatePriceBar(); };
+      c.appendChild(d);
+    });
+  });
+}
+
+function renderCards(cid, items, key){
+  const c = document.getElementById(cid); c.innerHTML='';
+  items.forEach(item=>{
+    const d = document.createElement('div');
+    d.className='card'+(state[key]===item.id?' selected':'');
+    const priceLabel = key==='proteina'
+      ? (item.extra===0?'Sem adicional':'+'+fmt(item.extra)+' pelo grupo')
+      : (item.extra===0?'Incluso no pacote':'+'+fmt(item.extra)+' por pessoa');
+    d.innerHTML=`<div class="card-check"></div><div class="card-name">${item.name}</div><div class="card-desc">${item.desc}</div><div class="card-price ${item.extra===0?'included':''}">${priceLabel}</div>${item.sublabel?`<div class="card-sublabel">${item.sublabel}</div>`:''}`;
+    d.onclick=()=>{ state[key]=item.id; renderCards(cid,items,key); updatePriceBar(); };
+    c.appendChild(d);
+  });
+}
+
+function renderMulti(cid, items, stateSet, renderFn){
+  const c = document.getElementById(cid); c.innerHTML='';
+  items.forEach(item=>{
+    const d = document.createElement('div');
+    const isSel = stateSet.has(item.id);
+    let cls = 'card'+(isSel?' selected':'');
+    if(item.cortesia) cls+=' cortesia';
+    if(item.bundle)   cls+=' bundle-card';
+    d.className = cls;
+
+    let priceHtml = '';
+    if(item.cortesia){
+      priceHtml = '<div class="card-price included">✦ Cortesia do Chef</div>';
+    } else if(item.bundle){
+      priceHtml = `<div class="card-price"><span class="card-price-old">${fmt(item.preco+item.economia)}</span>${fmt(item.preco)}</div><div class="card-sublabel">Economia de ${fmt(item.economia)}</div>`;
+    } else {
+      priceHtml = `<div class="card-price">${fmt(item.preco)}</div>`;
+    }
+
+    d.innerHTML=`${item.bundle?'<div class="card-badge gold">✦ Melhor escolha</div>':''}${item.cortesia?'<div class="card-badge">Incluso · Cortesia</div>':''}<div class="card-check"></div><div class="card-name">${item.name}</div><div class="card-desc">${item.desc}</div>${priceHtml}`;
+
+    if(!item.cortesia){
+      d.onclick=()=>{
+        if(item.bundle){
+          // Bundle desativa garcom1, garcom2, montagem, cafe individualmente
+          if(stateSet.has('bundle')){
+            stateSet.delete('bundle');
+          } else {
+            stateSet.delete('garcom1'); stateSet.delete('garcom2');
+            stateSet.delete('montagem'); stateSet.delete('cafe');
+            stateSet.add('bundle');
+          }
+        } else {
+          if(stateSet.has(item.id)) stateSet.delete(item.id);
+          else {
+            // Se escolher garcom1 ou garcom2, desativa o outro e o bundle
+            if(item.id==='garcom1'){ stateSet.delete('garcom2'); stateSet.delete('bundle'); }
+            if(item.id==='garcom2'){ stateSet.delete('garcom1'); stateSet.delete('bundle'); }
+            if(['montagem','cafe'].includes(item.id)){ stateSet.delete('bundle'); }
+            stateSet.add(item.id);
+          }
+        }
+        renderFn();
+        updatePriceBar();
+      };
+    }
+    c.appendChild(d);
+  });
+}
+
+function renderBebidas(){ renderMulti('grid-bebidas', bebidas, state.bebidas, ()=>renderBebidas()); renderMulti('grid-vinhos', vinhos, state.bebidas, ()=>renderBebidas()); }
+function renderServicos(){ renderMulti('grid-servico', servicos, state.servicos, ()=>renderServicos()); }
+
+function renderLoucas(){
+  const c = document.getElementById('toggle-loucas'); c.innerHTML='';
+  const el = document.createElement('div');
+  el.className='optional-toggle'+(state.loucas?' active':'');
+  el.innerHTML=`<div class="toggle-left"><div class="toggle-name">Incluir louças e talheres</div><div class="toggle-desc">Pratos rasos brancos simples + talheres básicos (garfo, faca e colher). Itens funcionais, sem sofisticação.</div></div><div class="toggle-right"><div class="toggle-price">+R$ 15 por pessoa</div><div class="toggle-btn"></div></div>`;
+  el.onclick=()=>{ state.loucas=!state.loucas; renderLoucas(); updatePriceBar(); };
+  c.appendChild(el);
+}
+
+function confirmar(){
+  if(!state.entrada||!state.risoto||!state.sobremesa){ document.getElementById('error-msg').style.display='block'; return; }
+  document.getElementById('error-msg').style.display='none';
+  const {total} = calcTotal();
+  const e = entradas.find(x=>x.id===state.entrada);
+  const r = todosRisotos.find(x=>x.id===state.risoto);
+  const p = proteinas.find(x=>x.id===state.proteina);
+  const s = sobremesas.find(x=>x.id===state.sobremesa);
+  const bebidasSel = [...state.bebidas].map(id=>[...bebidas,...vinhos].find(x=>x.id===id)).filter(Boolean);
+  const servicosSel = [...state.servicos].map(id=>servicos.find(x=>x.id===id)).filter(Boolean);
+  const av = Math.round(total*0.95), sinal = Math.round(total/2);
+
+  const msg=`🍽️ *Proposta Gastronômica — Almoço Fátima*
+📅 30 de Junho · 13h · 14 pessoas
+
+*Entrada:* ${e.name}
+*Risoto:* ${r.name}
+*Proteína adicional:* ${p&&p.id!=='nenhuma'?p.name:'Não incluída'}
+*Sobremesa:* ${s.name}
+*Bebidas:* ${bebidasSel.length>0?bebidasSel.map(b=>b.name).join(', '):'Nenhuma'}
+*Serviços:* ${servicosSel.length>0?servicosSel.map(sv=>sv.name.split('—')[0].trim()).join(', '):'Nenhum'}
+*Louças simples:* ${state.loucas?'Sim':'Não'}
+
+*Total estimado:* ${fmt(total)}
+*À vista (5%):* ${fmt(av)}
+
+💳 *Pagamento:*
+• Sinal (50%): ${fmt(sinal)}
+• Saldo até 1 dia antes: ${fmt(total-sinal)}`;
+  window.open(`https://wa.me/5511998103974?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.1});
+document.querySelectorAll('.section,.payment-section').forEach(s=>obs.observe(s));
+
+renderCards('grid-entrada',entradas,'entrada');
+renderRisotos();
+renderCards('grid-proteina',proteinas,'proteina');
+renderCards('grid-sobremesa',sobremesas,'sobremesa');
+renderBebidas();
+renderServicos();
+renderLoucas();
+updatePriceBar();
+</script>
+</body>
+</html>
